@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence - Page 2</title>
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+html {
+            scroll-behavior: smooth;
+        }
+
+        .top-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background:pink;
+    color: #222;
+}
+
+/* Navigation */
+header {
+    background: #101b46;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #65d9ff;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 8%;
+    background: linear-gradient(120deg, #101b46, #4739a5, #087caa);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero button {
+    background: #36d6f0;
+    border: none;
+    padding: 13px 28px;
+    margin-top: 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Main Sections */
+.container {
+    padding: 30px 2%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #18265d;
+    margin-bottom: 65px;
+}
+
+.about {
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    line-height: 1.8;
+    box-shadow: 0 4px 15px #00000010;
+    font-size: 15px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.card {
+    background:white;
+    padding: 27px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card .emoji {
+    font-size: 40px;
+    margin-bottom: 3px;
+}
+
+.card h3{
+    color: #253b85;
+    margin-bottom: 3px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Benefits */
+.benefits {
+    background: #e6edff;
+    padding: 50px 8%;
+}
+
+.benefits ul {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2.4;
+    font-size: 17px;
+}
+
+/* Footer */
+footer {
+    background: #101b46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+<a href="#top" class="top-link">↑ Back to Top</a>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">AI WORLD</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About AI</a>
+        <a href="history.html">Through the years</a>
+        <a href="learning.html">Learning</a>
+        <a href="summarizer.html">AI Summarizer</a>
+        <a href="game.html">Minimax AI Game</a>
+        <a href="contact.html">Contact us</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>🚀 Exploring the Chronicles of AI</h1>
+
+    <p>
+      📚 The history of Artificial Intelligence (AI) began many years ago, when scientists 👨‍🔬 started thinking about creating machines 🤖 that could perform tasks requiring human intelligence 🧠. Over time, AI developed from simple computer programs 💻 into advanced technologies 🚀 like robots 🤖, virtual assistants 🎙️, self-driving cars 🚗, and ChatGPT 💬.
+    </p>
+</section>
+
+<!-- About AI -->
+<section class="container" id="about">
+    <h2 class="section-title">📚 History and Development of Artificial Intelligence 📚</h2>
+
+        <h3 align=center>Artificial Intelligence (AI) has developed over many years. Scientists 👨‍🔬 worked hard to create machines that could think, learn, and solve problems like humans 🧠. Its development took place in different stages:</h3>
+
+ <div class="about">
+
+ <div class="cards">
+
+<div class="card">
+<div class="emoji"> 💡</div>
+<h3>Early Ideas (Before 1950)</h3>
+<ul>
+<li>Scientists dreamed of creating intelligent machines.
+<li>The development of computers 💻 made this idea possible.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji"> 🧠</div>
+<h3>Alan Turing (1950)</h3>
+<ul>
+<li>Alan Turing introduced the Turing Test.
+<li>It tested whether machines could show human-like intelligence.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji">🎓</div>
+<h3>Birth of AI (1956)</h3>
+<ul>
+<li>John McCarthy introduced the term Artificial Intelligence.
+<li>The first AI conference was held at Dartmouth College, USA.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji"> 💻</div>
+<h3>Early AI Programs (1950s–1960s)</h3>
+<ul>
+<li>Scientists developed programs to solve mathematical problems.
+<li>Computers started playing games and performing logical tasks.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji">  🤖</div>
+<h3> Growth of AI (1970s–1980s)</h3>
+<ul>
+<li>Expert systems were developed to make decisions.
+<li>AI began being used in industries and medical fields.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji">  ♟️</div>
+<h3>Major Achievement (1997)</h3>
+<ul>
+<li>IBM's Deep Blue computer defeated world chess champion Garry Kasparov.
+<li>It was a major success in AI history.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji">🌐</div>
+<h3>Modern AI (2000–2020)</h3>
+<ul>
+<li>AI became popular in smartphones, search engines, and robotics.
+<li>Machine learning and deep learning improved AI technology.
+</ul>
+</div>
+
+<div class="card">
+<div class="emoji">🚀</div>
+<h3>AI Today (2020–Present)</h3>
+<ul>
+<li>AI can create text, images, videos, and music.
+<li>ChatGPT 🤖, virtual assistants, and self-driving cars 🚗 are examples of modern AI.
+</ul>
+</div>
+
+    </div>
+</div>
+</section>
+
+<!-- Applications -->
+<section class="container" id="applications">
+<h2 class="section-title">📅 AI History Timeline</h2>
+<center>
+<table border=0 cellspacing=15 width=100%>
+<tr>
+<th>1. 1950🧠 - Turning Test</th>
+<th>4. 2011 💻- IBM Watson</th>
+</tr>
+<tr>
+<td align=center><img src="5.jfif" width=17% height=10%></td>
+<td align=center><img src="9.jfif" width=35% height=10%></td>
+</tr>
+<tr>
+<td align=center>Alan Turning proposed a test to check machine intelligence.</td>
+
+<td align=center>Watson won the quiz show  Jeopardy!</td>
+
+</tr>
+<tr>
+<th>2. 1956🎓 - Birth of AI</th>
+<th>5. 2016 🚀- AlphaGo</th>
+</tr>
+<tr>
+<td align=center><img src="6.jfif" width=17% height=10%></td>
+<td align=center><img src="10.jfif" width=35% height=10%></td>
+</tr>
+<tr>
+<td align=center>John McCarthy introduced the term Artificial Intelligence.</td>
+
+<td align=center>Google's AlphaGo Defeated Lee Sedol.</td>
+
+</tr>
+<tr>
+<th>3. 1997♟️ - Deep Blue</th>
+<th>6. 2022 🤖 - ChatGPT</th>
+</tr>
+<tr>
+<td align=center><img src="8.jfif" width=19% height=10%></td>
+<td align=center><img src="11.jfif" width=25% height=10%></td>
+</tr>
+<tr>
+<td align=center>IBM's Deep Blue defeated chess champion Garry Kasparov.</td>
+
+<td align=center>OpenAI launched ChatGPT.
+
+</tr>
+</table>
+
+
+    </section>
+
+<!-- Benefits -->
+<section class="benefits" id="benefits">
+    <h2 class="section-title">⭐ Important Points to Remember</h2>
+
+    <ul>
+        <li>✔ 🧠 Father of AI: John McCarthy.</li>
+        <li>✔📅 Birth of AI: 1956.</li>
+        <li>✔ 💻 Turing Test: Proposed by Alan Turing in 1950.</li>
+        <li>✔ ♟️ Deep Blue: Defeated chess champion Garry Kasparov in 1997.</li>
+        <li>✔🤖 Modern AI: ChatGPT, Google Gemini, Siri and Alexa.</li>
+    </ul>
+</section>
+
+<!-- Footer -->
+<footer>
+    <h3>AI WORLD</h3>
+    <p>Learning Today, Creating Tomorrow!</p>
+    <table border=0 width=100%>
+<tr>
+<th>Created by~ Vanshika ,Urbashi ,Varsha ,Sanskriti</th>
+<th>Submited to~ Ms.Ramita</th>
+<th>GMSSS-23A</th>
+<th>2026 Artificial Intelligence Website</th>
+</tr>
+</table>
+</footer>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

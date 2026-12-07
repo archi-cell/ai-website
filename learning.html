@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence - Page 2</title>
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+html {
+            scroll-behavior: smooth;
+        }
+
+        .top-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7ff;
+    color: #222;
+}
+
+/* Navigation */
+header {
+    background: #101b46;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #65d9ff;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 8%;
+    background: linear-gradient(120deg, #101b46, #4739a5, #087caa);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero button {
+    background: #36d6f0;
+    border: none;
+    padding: 13px 28px;
+    margin-top: 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Main Sections */
+.container {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #18265d;
+    margin-bottom: 35px;
+}
+
+.about {
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    line-height: 1.8;
+    box-shadow: 0 4px 15px #00000010;
+    font-size: 15px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.card {
+    background: white;
+    padding: 27px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card .emoji {
+    font-size: 40px;
+    margin-bottom: 3px;
+}
+
+.card h3 {
+    color: #253b85;
+    margin-bottom: 5px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Benefits */
+.benefits {
+    background: #e6edff;
+    padding: 50px 8%;
+}
+
+.benefits ul {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2.4;
+    font-size: 17px;
+}
+
+/* Footer */
+footer {
+    background: #101b46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Infographic-style AI applications */
+.ai-infographic {
+    max-width: 1180px;
+    margin: 10px auto 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+}
+.info-side {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+.use-item {
+    --accent: #477bb7;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 9px 15px 9px 9px;
+    background: #fffef5;
+    border: 2px solid color-mix(in srgb, var(--accent) 45%, white);
+    border-radius: 40px;
+    box-shadow: 0 3px 9px #18265d12;
+    position: relative;
+}
+.info-left .use-item { flex-direction: row; }
+.info-right .use-item { flex-direction: row; }
+.use-number {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid color-mix(in srgb, var(--accent) 40%, white);
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 2px 5px #00000012;
+}
+.use-copy h3 {
+    color: #222;
+    font-size: 15px;
+    margin: 0 0 3px;
+}
+.use-copy p {
+    color: #555;
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0;
+}
+.info-center { display: grid; place-items: center; }
+.center-ring {
+    width: 205px;
+    height: 205px;
+    border-radius: 50%;
+    padding: 12px;
+    background: conic-gradient(#cf4e54 0 10%, #3d78b8 10% 20%, #45a36b 20% 30%, #e18a35 30% 40%, #4775b4 40% 50%, #c65b65 50% 60%, #8b67a8 60% 70%, #46a9ad 70% 80%, #d6a52b 80% 90%, #cf4e54 90% 100%);
+    box-shadow: 0 4px 15px #18265d18;
+}
+.center-disc {
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    background: #f1f4fb;
+    border: 5px solid white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+    color: #253b85;
+}
+.center-disc span { font-size: 55px; line-height: 1; }
+.center-disc strong { font-size: 17px; line-height: 1.2; }
+@media (max-width: 850px) {
+    .ai-infographic { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .info-center { grid-column: 1 / -1; grid-row: 1; margin-bottom: 8px; }
+    .center-ring { width: 155px; height: 155px; }
+    .center-disc span { font-size: 42px; }
+    .info-left { grid-column: 1; }
+    .info-right { grid-column: 2; }
+    .use-item { border-radius: 18px; align-items: flex-start; }
+    .use-number { flex-basis: 34px; width: 34px; height: 34px; font-size: 18px; }
+}
+@media (max-width: 560px) {
+    .ai-infographic { grid-template-columns: 1fr; }
+    .info-center { grid-column: 1; }
+    .info-left, .info-right { grid-column: 1; }
+    .use-item { min-height: 60px; }
+}
+
+</style>
+</head>
+
+<body id="top">
+<a href="#top" class="top-link">↑ Back to Top</a>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">AI WORLD</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About AI</a>
+        <a href="history.html">Through the years</a>
+        <a href="learning.html">Learning</a>
+        <a href="summarizer.html">AI Summarizer</a>
+        <a href="game.html">Minimax AI Game</a>
+        <a href="contact.html">Contact us</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>How Does Artificial Intelligence Work?</h1>
+
+<img src="12.jfif" width=500 height=300>
+<p>Artificial Intelligence works by processing large amounts of data through mathematical algorithms to find patterns, learn from examples, and make predictions or decisions.</p>
+   
+</section>
+
+<!-- About AI -->
+<section class="container" id="about">
+    <div class="about">
+<center><img src="14.jfif" width=700 height=450 ></center>
+
+       <p><b>1.Data Collection:</b>AI system collect information from different sources ,such as text ,images ,videos and sensors.</p>
+        
+ <p><b>2.Data processing:</b>The collected information is cleaned ,organized and prepared for analysis.</p>
+
+ <p><b>3.Algorithm Development:</b>Mathematical instruction and algorithm are used to identify patterns in data.</p>
+
+ <p><b>4.Model Trainind:</b>The collected information is cleaned ,organized and prepared for analysis</p>
+
+ <p><b>5.Prediction and Decision-Making:</b>The trained model uses learned patterns to generate prediction or recommendations.</p>
+
+ <p><b>6.Output:</b>The system produces a result ,such as answer ,images ,classification ,or recommendation.</p>
+    </div>
+</section>
+
+<!-- Applications -->
+<section class="container" id="applications">
+<h2 class="section-title"><u>Important Technologies Used in Artificial Intelligence</u></h2>
+
+ <div class="ai-infographic" aria-label="Ten examples of artificial intelligence in real life">
+  <div class="info-side info-left"><div class="use-item" style="--accent:#c65b65">
+      <span class="use-number">1</span>
+      <div class="use-copy"><h3>Machine learning(ML)</h3><p>Machine learning is a branch of AI that enables computer to learn from data and improve their performance without beign explicity programmed for every individual task.</p></div>
+    </div>
+<div class="use-item" style="--accent:#d6a52b">
+      <span class="use-number">2</span>
+      <div class="use-copy"><h3>Deep learning</h3><p>Deep learning is a specialized part of machine learning that uses artificial intelligence neural network with multiple layers to process complex information.</p></div>
+    </div>
+<div class="use-item" style="--accent:#48a36a">
+      <span class="use-number">3</span>
+      <div class="use-copy"><h3>Natural Language Process(NLP)</h3><p>Natural Language Process enables computer to understand ,interpret and generate human languages.</p></div>
+    </div>
+
+</div>
+  <div class="info-center">
+    <div class="center-ring"><div class="center-disc"><span aria-hidden="true">🤝</span><strong>AI in<br>Real Life</strong></div></div>
+  </div>
+  <div class="info-side info-right"><div class="use-item" style="--accent:#3d78b8">
+      <span class="use-number">4</span>
+      <div class="use-copy"><h3>Computer vision</h3><p>Computer vision enables machine to understand and interpret visual information from images and videos.</p></div>
+    </div>
+<div class="use-item" style="--accent:#68a96a">
+      <span class="use-number">5</span>
+      <div class="use-copy"><h3>Robotics</h3><p>Robotics combines AI with mechanical and electronic systems to create machines that can perform physical tasks.</p></div>
+    </div>
+<div class="use-item" style="--accent:#d18b49">
+      <span class="use-number">6</span>
+      <div class="use-copy"><h3>Generative AI</h3><p>Generative AI is a technology that creates new content using patterns learned from existing data.</p></div>
+    </div>
+
+</div>
+</div>
+
+
+  
+</section>
+
+<!-- Benefits -->
+<section class="benefits" id="benefits">
+<table border=0 cellspacing=30 width=100%>
+<tr>
+<th>Advantages of Artificial Intelligence (AI) 🤖</th>
+<th>Disadvantages of Artificial Intelligence (AI) ⚠️</th>
+</tr>
+<tr>
+<td>💪 Reduces Human Effort – AI performs repetitive tasks automatically.</td>
+<td>💼 Job Displacement – Automation may reduce the need for workers in certain jobs.</td>
+</tr>
+<tr>
+<td>⏰ Saves Time – AI completes tasks quickly and efficiently.</td>
+<td>🔒 Privacy Risks – AI may collect and process personal information.
+</tr>
+<tr>
+<td>🎯 Reduces Human Errors – AI improves accuracy in calculations and data analysis.</td>
+<td>💰 High Development Cost – Creating and maintaining AI systems can be expensive.</td>
+</tr>
+</table>
+</section>
+
+<!-- Footer -->
+<footer>
+    <h3>AI WORLD</h3>
+    <p>Learning Today, Creating Tomorrow!</p>
+<table border=0 width=100%>
+<tr>
+<th>Created by~ Vanshika ,Urbashi ,Varsha ,Sanskriti</th>
+<th>Submited to~ Ms.Ramita</th>
+<th>GMSSS-23A</th>
+<th>2026 Artificial Intelligence Website</th>
+</tr>
+</table>
+</footer>
+
+
+<script src="chatbot.js"></script>
+</body>
+</html>

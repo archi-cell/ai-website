@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence - Page 2</title>
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+html {
+            scroll-behavior: smooth;
+        }
+
+        .top-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7ff;
+    color: #222;
+}
+
+/* Navigation */
+header {
+    background: #101b46;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #65d9ff;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 8%;
+    background: linear-gradient(120deg, #101b46, #4739a5, #087caa);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero button {
+    background: #36d6f0;
+    border: none;
+    padding: 13px 28px;
+    margin-top: 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Main Sections */
+.container {
+    padding: 20px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #18265d;
+    margin-bottom: 15px;
+}
+
+.about {
+    background:#087caa;
+    padding: 30px;
+    border-radius: 15px;
+    line-height: 1.8;
+    box-shadow: 0 4px 15px #00000010;
+    font-size: 17px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #253b85;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Benefits */
+.benefits {
+    background: #e6edff;
+    padding: 30px 8%;
+}
+
+.benefits ul {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2.4;
+    font-size: 17px;
+}
+
+/* Footer */
+footer {
+    background: #101b46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+<a href="#top" class="top-link">↑ Back to Top</a>
+
+
+<!-- Navigation -->
+<header>
+    <div class="logo">AI WORLD</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About AI</a>
+        <a href="history.html">Through the years</a>
+        <a href="learning.html">Learning</a>
+        <a href="summarizer.html">AI Summarizer</a>
+        <a href="game.html">Minimax AI Game</a>
+        <a href="contact.html">Contact us</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Artificial Intelligence: A New Era of Innovation</h1>
+
+    <p>
+      "Artificial Intelligence: Shaping the Future of the World"
+    </p>
+
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        Explore More
+    </button>
+</section>
+
+<!-- About AI -->
+<section class="container" id="about">
+<h2 class="section-title">🤖 Artificial Intelligence (AI)</h2>
+    
+<div class="about">
+<table border=0 cellpadding=0 cellspacing=0>
+<tr>
+<td rowspan=2><img src=1.jfif width=520 height=500></td>
+<td> <a href=2.jfif><img src=2.jfif width=550 height=250></a></td>
+</tr>
+<tr>
+<td><img src=3.jfif width=550 height=240></td>
+</tr>
+</table>
+</div>
+</section>
+
+<!-- Applications -->
+<section class="container" id="applications">
+<h2 class="section-title"> Main Goals of Artificial Intelligence</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="emoji">🧠</div>
+<h3>To make machines intelligent.Education</h3>
+</div>
+
+<div class="card">
+<div class="emoji">💡</div>
+<h3>To solve problems automatically.</h3>
+</div>
+
+<div class="card">
+<div class="emoji">🗣️</div>
+<h3>To understand human language.</h3>
+</div>
+
+<div class="card">
+<div class="emoji">📚</div>
+<h3> To learn from experience and data.</h3>
+</div>
+
+<div class="card">
+<div class="emoji">🎯</div>
+<h3>To make smart decisions.</h3>
+ </div>
+
+<div class="card">
+<div class="emoji">⏱️</div>
+<h3>To reduce human effort and save time.</h3>
+</div>
+
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="benefits" id="benefits">
+<h2 class="section-title">Types of Artificial Intelligence:(AI)</h2>
+<h4 align=center>There are 3 main types of Artificial Intelligence:</h4>
+<table border=0 cellspacing=30 width=100%>
+<tr>
+<th>1. 🤖 Artificial Narrow Intelligence (ANI)</th>
+<th>2. 🧠 Artificial General Intelligence (AGI)</th>
+<th>3. 🚀 Artificial Super Intelligence (ASI)</th>
+</tr>
+<tr>
+<td>📌 Also known as Weak AI.</td></td>
+<td>📌 Also known as Strong AI.</td>
+<td>🌟 AI that would be more intelligent than human beings.</td>
+</tr>
+<tr>
+<td>🎯 Designed to perform a specific task.</td>
+<td>🌍 Can perform different intellectual tasks like humans.</td>
+<td>⚡ Can perform intellectual tasks better than humans.</td>
+</tr>
+<tr>
+<td>🚫 Cannot perform tasks beyond its programmed abilities.</td>
+<td>📖 Can learn, understand and solve problems.</td>
+<td>🔮 It is a theoretical concept and does not currently exist.
+</tr>
+</table>
+</section>
+
+<!-- Footer -->
+<footer>
+    <h3>AI WORLD</h3>
+    <p>Learning Today, Creating Tomorrow!</p>
+<table border=0 width=100%>
+<tr>
+<th>Created by~Vanshika ,Urbashi ,Varsha ,Sanskriti</th>
+<th>Submited to~ Ms.Ramita</th>
+<th>GMSSS-23A</th>
+<th>2026 Artificial Intelligence Website</th>
+</tr>
+</table>
+</footer>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

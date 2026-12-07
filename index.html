@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence - Page 2</title>
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+html {
+            scroll-behavior: smooth;
+        }
+
+        .top-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7ff;
+    color: #222;
+}
+
+/* Navigation */
+header {
+    background: #101b46;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #65d9ff;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 8%;
+    background: linear-gradient(120deg, #101b46, #4739a5, #087caa);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero button {
+    background: #36d6f0;
+    border: none;
+    padding: 13px 28px;
+    margin-top: 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Main Sections */
+.container {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #18265d;
+    margin-bottom: 35px;
+}
+
+.about {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    line-height: 1.8;
+    box-shadow: 0 4px 15px #00000010;
+    font-size: 17px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #253b85;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Benefits */
+.benefits {
+    background: #e6edff;
+    padding: 50px 8%;
+}
+
+.benefits ul {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2.4;
+    font-size: 17px;
+}
+
+/* Footer */
+footer {
+    background: #101b46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+<a href="#top" class="top-link">↑ Back to Top</a>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">AI WORLD</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About AI</a>
+        <a href="history.html">Through the years</a>
+        <a href="learning.html">Learning</a>
+        <a href="summarizer.html">AI Summarizer</a>
+        <a href="game.html">Minimax AI Game</a>
+        <a href="contact.html">Contact us</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>The Future of Intelligence Starts Here</h1>
+
+    <p>
+       Step into the future of AI, where intelligent technology meets limitless possibilities. Discover groundbreaking innovations, explore powerful AI tools, and transform the way you think, create, and work.
+    </p>
+
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        Explore More
+    </button>
+</section>
+
+<!-- About AI -->
+<section class="container" id="about">
+    <h2 class="section-title">What is Artificial Intelligence?</h2>
+
+    <div class="about">
+        Artificial Intelligence (AI) is a branch of computer science
+        that enables machines and computers to perform tasks that
+        usually require human intelligence.
+
+        <br><br>
+
+        These tasks include learning, problem-solving, understanding
+        language, recognizing images and making decisions.
+
+        <br><br>
+
+        AI is used in smartphones, education, healthcare, banking,
+        transportation and many other fields.
+    </div>
+</section>
+
+<!-- Applications -->
+<section class="container" id="applications">
+<h2 class="section-title"> Applications of AI</h2>
+
+ <div class="cards">
+
+        <div class="card">
+<img src="25.jfif" height=100 width=150>
+            <h3><u>🎓Education</u></h3>
+            <p>
+                AI helps students learn through smart learning
+                apps, online tutors and personalized lessons.
+            </p>
+        </div>
+
+        <div class="card">
+<img src="26.jfif" height=100 width=100>
+            <h3><u>🏥Healthcare</u></h3>
+            <p>
+                AI helps doctors analyze medical images,
+                detect diseases and support patient care.
+            </p>
+        </div>
+
+        <div class="card">
+<img src="21.jfif" height=100 width=100>
+            <h3><u>🚗Transportation</u></h3>
+            <p>
+                AI is used in smart traffic systems,
+                navigation and self-driving technology.
+            </p>
+        </div>
+
+        <div class="card">
+<img src="23.jfif" height=100 width=120>
+            <h3><u>🤖Agriculture</u></h3>
+            <p>
+                AI helps farmers monitor crops ,detect plant diseases ,analyze soil condition ,predict weather and improve irrigration.
+            </p>
+        </div>
+
+        <div class="card">
+<img src="24.jfif" height=100 width=120>
+            <h3><u>🏦Banking</u></h3>
+            <p>
+                AI is used for fraud detection ,credit risk assessment ,customer support ,financial analysis and transaction monitoring.
+            </p>
+        </div>
+
+        <div class="card">
+<img src="20.jfif" height=100 width=120>
+            <h3><u>📱Business and E-commerce</u></h3>
+            <p>
+                AI helps business understand customer behaviour, recommendation product ,manage inventory and improve customer services.
+            </p>
+        </div>
+
+    </div>
+
+
+  
+</section>
+
+<!-- Interactive AI Labs (Live Demos) -->
+<section class="container" id="ai-lab" style="background:#eaf2ff; border-radius: 20px; margin: 30px auto; max-width: 1200px; padding: 45px 5%;">
+    <h2 class="section-title" style="margin-bottom: 12px;">🧪 Live Interactive AI Features</h2>
+    <p style="text-align:center; max-width:760px; margin: 0 auto 35px; color:#475569; font-size:16px;">
+        Experience artificial intelligence running directly on this website! Test our Natural Language Processing (NLP) text simplifier or challenge our mathematically unbeatable Minimax decision-tree game.
+    </p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+        <div style="background:white; padding:32px; border-radius:18px; box-shadow:0 6px 20px rgba(16,27,70,0.08); text-align:center; border: 1.5px solid #dbeafe; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div style="font-size:48px; margin-bottom:12px;">🧠</div>
+                <h3 style="color:#18265d; margin-bottom:12px; font-size:22px;">ELI5 AI Text Summarizer</h3>
+                <p style="color:#555; line-height:1.6; font-size:15px; margin-bottom:24px;">
+                    Paste any complex research or technical article. The AI breaks it down into child-friendly analogies, student study notes, or high-impact executive takeaways.
+                </p>
+            </div>
+            <a href="summarizer.html" style="display:inline-block; background:linear-gradient(135deg, #101b46, #087caa); color:white; padding:12px 26px; border-radius:25px; text-decoration:none; font-weight:bold; transition:transform 0.2s;">
+                Launch AI Summarizer ➔
+            </a>
+        </div>
+
+        <div style="background:white; padding:32px; border-radius:18px; box-shadow:0 6px 20px rgba(16,27,70,0.08); text-align:center; border: 1.5px solid #dbeafe; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div style="font-size:48px; margin-bottom:12px;">🎮</div>
+                <h3 style="color:#18265d; margin-bottom:12px; font-size:22px;">Unbeatable Minimax AI Game</h3>
+                <p style="color:#555; line-height:1.6; font-size:15px; margin-bottom:24px;">
+                    Play against a game-theory AI that cannot be defeated! Watch the live "AI Brain Feed" inspect decision trees and evaluate hundreds of future moves in real-time.
+                </p>
+            </div>
+            <a href="game.html" style="display:inline-block; background:linear-gradient(135deg, #101b46, #087caa); color:white; padding:12px 26px; border-radius:25px; text-decoration:none; font-weight:bold; transition:transform 0.2s;">
+                Play Minimax AI ➔
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="benefits" id="benefits">
+    <h2 class="section-title">Benefits of Artificial Intelligence</h2>
+
+    <ul>
+        <li>✔ Reduces human effort and saves time.</li>
+        <li>✔ Helps solve complex problems.</li>
+        <li>✔ Works continuously without getting tired.</li>
+        <li>✔ Improves accuracy in many tasks.</li>
+        <li>✔ Supports learning and education.</li>
+        <li>✔ Helps in scientific research and innovation.</li>
+    </ul>
+</section>
+
+<!-- Footer -->
+<footer>
+    <h3>AI WORLD</h3>
+    <p>Learning Today, Creating Tomorrow!</p>
+    <p>Created by~ Vanshika ,Urbashi ,Varsha ,Sanskriti</p>
+    <p>Submited to~ Ms.Ramita</p>
+     <p>GMSSS-23A</p>
+</footer>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

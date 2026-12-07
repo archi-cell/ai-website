@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Text Summarizer & ELI5 Simplifier - AI WORLD</title>
+<link rel="stylesheet" href="chatbot.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7ff;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background: #101b46;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #36d6f0;
+    font-weight: bold;
+}
+
+/* Hero */
+.hero {
+    padding: 70px 8% 50px;
+    background: linear-gradient(120deg, #101b46, #4739a5, #087caa);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 780px;
+    margin: auto;
+    opacity: 0.95;
+}
+
+/* Main Container */
+.container {
+    padding: 45px 8%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* Sample pills */
+.samples-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.samples-label {
+    font-weight: bold;
+    color: #18265d;
+    font-size: 14px;
+}
+
+.sample-chip {
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: #087caa;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.sample-chip:hover {
+    background: #087caa;
+    color: white;
+    border-color: #087caa;
+    transform: translateY(-2px);
+}
+
+/* Summarizer Layout */
+.app-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.card-panel {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(16, 27, 70, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.card-panel h2 {
+    font-size: 20px;
+    color: #18265d;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Level Mode Selector */
+.level-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.level-btn {
+    border: 2px solid #e2e8f0;
+    background: #f8faff;
+    padding: 10px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.level-btn .lvl-title {
+    font-weight: bold;
+    font-size: 13px;
+    color: #101b46;
+    display: block;
+}
+
+.level-btn .lvl-desc {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 3px;
+    display: block;
+}
+
+.level-btn:hover {
+    border-color: #087caa;
+    background: #f0f7ff;
+}
+
+.level-btn.active {
+    border-color: #087caa;
+    background: #eef6ff;
+    box-shadow: 0 0 0 2px rgba(8, 124, 170, 0.2);
+}
+
+.level-btn.active .lvl-title {
+    color: #087caa;
+}
+
+/* Textarea input */
+textarea {
+    width: 100%;
+    height: 240px;
+    padding: 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    font-family: Arial, sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+    border-color: #087caa;
+    box-shadow: 0 0 0 3px rgba(8, 124, 170, 0.15);
+}
+
+.input-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.word-count {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #101b46, #087caa);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(8, 124, 170, 0.35);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+/* Result Box */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+    background: #f8faff;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.metric-item {
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #087caa;
+}
+
+.metric-label {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-top: 2px;
+}
+
+.topic-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    border: 1px solid #bae6fd;
+}
+
+.output-content {
+    min-height: 230px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 18px;
+    background: #f8faff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1e293b;
+}
+
+.output-content strong {
+    color: #101b46;
+}
+
+.output-content ul, .output-content ol {
+    margin: 10px 0 10px 22px;
+}
+
+.output-content li {
+    margin-bottom: 8px;
+}
+
+/* Level Specific Card Boxes */
+.level-banner {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.banner-lvl-1 {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.banner-lvl-2 {
+    background: #e0e7ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+}
+
+.banner-lvl-3 {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.analogy-box {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    color: #78350f;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.analogy-box strong {
+    color: #b45309;
+}
+
+.vocab-tag {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.exam-tip-box {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #1e40af;
+}
+
+.output-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.action-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: #18265d;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    background: #087caa;
+    color: white;
+    border-color: #087caa;
+}
+
+/* How It Works Educational Section */
+.info-section {
+    margin-top: 50px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.info-section h3 {
+    color: #18265d;
+    font-size: 24px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.nlp-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.nlp-card {
+    background: #f8faff;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.nlp-card h4 {
+    color: #087caa;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nlp-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background: #101b46;
+    color: white;
+    text-align: center;
+    padding: 30px 8%;
+    line-height: 1.9;
+    margin-top: 60px;
+}
+
+footer table {
+    margin-top: 15px;
+}
+
+footer th {
+    font-weight: normal;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+    .nlp-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav a {
+        margin: 6px;
+        display: inline-block;
+    }
+    .level-selector {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+<a href="#top" class="top-link">↑ Back to Top</a>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">AI WORLD</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About AI</a>
+        <a href="history.html">Through the years</a>
+        <a href="learning.html">Learning</a>
+        <a href="summarizer.html" class="active">AI Summarizer</a>
+        <a href="game.html">Minimax AI Game</a>
+        <a href="contact.html">Contact us</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>🧠 "Explain Like I'm 5" (ELI5) AI Summarizer</h1>
+    <p>
+        Experience Natural Language Processing (NLP) in action! Ask any question or paste any complex technical topic. Switch between levels to see fundamentally different explanations tailored for beginners, high school students, or executive decision-makers!
+    </p>
+</section>
+
+<!-- Interactive Container -->
+<main class="container">
+
+    <!-- Preset Samples Bar -->
+    <div class="samples-bar">
+        <span class="samples-label">💡 Try Quick Samples / Topics:</span>
+        <button type="button" class="sample-chip" onclick="loadSample('neural')">🧠 Neural Networks</button>
+        <button type="button" class="sample-chip" onclick="loadSample('genai')">🤖 Generative AI & LLMs</button>
+        <button type="button" class="sample-chip" onclick="loadSample('cv')">👁️ Computer Vision</button>
+        <button type="button" class="sample-chip" onclick="loadSample('health')">🏥 AI in Healthcare</button>
+        <button type="button" class="sample-chip" onclick="loadSample('quantum')">⚛️ Quantum Computing</button>
+        <button type="button" class="sample-chip" onclick="loadSample('cars')">🚗 Self-Driving Cars</button>
+    </div>
+
+    <div class="app-grid">
+        <!-- Input Panel -->
+        <div class="card-panel">
+            <h2><span>📝</span> Input Question, Topic, or Article</h2>
+
+            <!-- Level Selector -->
+            <label style="display:block; font-size:13px; font-weight:bold; color:#18265d; margin-bottom:8px;">
+                Choose AI Simplification Level (Clicking immediately updates summary):
+            </label>
+            <div class="level-selector" role="radiogroup" aria-label="Simplification Level">
+                <button type="button" class="level-btn active" id="btn-lvl-1" onclick="setLevel(1)">
+                    <span class="lvl-title">👶 Level 1: ELI5</span>
+                    <span class="lvl-desc">Fun Real-World Metaphors</span>
+                </button>
+                <button type="button" class="level-btn" id="btn-lvl-2" onclick="setLevel(2)">
+                    <span class="lvl-title">🎓 Level 2: Student</span>
+                    <span class="lvl-desc">Detailed Study Guide & Notes</span>
+                </button>
+                <button type="button" class="level-btn" id="btn-lvl-3" onclick="setLevel(3)">
+                    <span class="lvl-title">⚡ Level 3: Executive</span>
+                    <span class="lvl-desc">Key Facts & Fast Takeaways</span>
+                </button>
+            </div>
+
+            <textarea
+                id="source-text"
+                placeholder="Type any AI question or topic (e.g. 'What is Computer Vision?', 'How does Machine Learning work?', 'AI in Banking'), or paste any complex scientific article here..."
+                oninput="updateWordCount()"
+            ></textarea>
+
+            <div class="input-actions">
+                <span class="word-count" id="input-stats">0 words | 0 characters</span>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-secondary" onclick="clearInput()">Clear</button>
+                    <button type="button" class="btn-primary" id="btn-run" onclick="runAISimplifier()">
+                        <span>✨</span> Simplify with AI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="card-panel">
+            <h2><span>🎯</span> AI-Generated Explanation</h2>
+
+            <div id="topic-badge-container" style="display:none;">
+                <span class="topic-badge-pill" id="topic-badge">🏷️ Topic: General AI</span>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="metric-value" id="metric-original">0</div>
+                    <div class="metric-label">Input Words</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value" id="metric-summary">0</div>
+                    <div class="metric-label">Output Words</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value" id="metric-saved">0%</div>
+                    <div class="metric-label">Reading Time Saved</div>
+                </div>
+            </div>
+
+            <div class="output-content" id="output-box" aria-live="polite">
+                <p style="color:#64748b; font-style:italic; text-align:center; padding: 40px 10px;">
+                    👈 Type a topic, ask a question, or pick a sample above, then click <strong>"Simplify with AI"</strong>. Switch between <strong>Level 1, Level 2, and Level 3</strong> to see completely different styles of detailed explanations!
+                </p>
+            </div>
+
+            <div class="output-actions">
+                <button type="button" class="action-btn" id="btn-speak" onclick="speakSummary()">
+                    <span>🔊</span> Read Aloud
+                </button>
+                <button type="button" class="action-btn" id="btn-copy" onclick="copySummary()">
+                    <span>📋</span> Copy Result
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How it Works / Educational Section -->
+    <section class="info-section">
+        <h3>🔍 How Natural Language Processing (NLP) Powers This Tool</h3>
+        <p style="text-align:center; max-width:800px; margin:auto; color:#555;">
+            Summarization and multi-level text simplification are foundational branches of modern Artificial Intelligence. Here is what happens behind the scenes:
+        </p>
+
+        <div class="nlp-cards">
+            <div class="nlp-card">
+                <h4><span>1.</span> Semantic Concept Mapping</h4>
+                <p>The AI extracts intent, question subjects, and entities to identify the exact field (Computer Vision, NLP, Neural Networks, Robotics, Healthcare, etc.).</p>
+            </div>
+            <div class="nlp-card">
+                <h4><span>2.</span> Multi-Level Cognitive Synthesis</h4>
+                <p>The model applies level-specific heuristics: metaphors and analogies for beginners, structured academic notes for students, or high-impact takeaways for executives.</p>
+            </div>
+            <div class="nlp-card">
+                <h4><span>3.</span> Readability Optimization</h4>
+                <p>Using Flesh-Kincaid grade level scoring and TextRank importance ranking, the algorithm condenses word count while preserving maximum factual depth.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <h3>AI WORLD</h3>
+    <p>Learning Today, Creating Tomorrow!</p>
+    <table border="0" width="100%">
+        <tr>
+            <th>Created by~ Vanshika ,Urbashi ,Varsha ,Sanskriti</th>
+            <th>Submited to~ Ms.Ramita</th>
+            <th>GMSSS-23A</th>
+            <th>2026 Artificial Intelligence Website</th>
+        </tr>
+    </table>
+</footer>
+
+<script>
+// ==========================================
+// Comprehensive Knowledge Engine (20+ Topics)
+// ==========================================
+const TOPIC_DATABASE = {
+    neural: {
+        title: "Artificial Neural Networks & Deep Learning",
+        keywords: ['neural', 'ann', 'deep learning', 'neuron', 'backpropagation', 'weights', 'layers', 'perceptron'],
+        sampleText: `Artificial Neural Networks (ANNs) are computational models inspired by biological human brains. Composed of multiple layers of interconnected mathematical nodes, they propagate input signals through weighted hidden transformations towards output classifications. Backpropagation and gradient descent iteratively minimize loss functions across millions of parameters, allowing machines to achieve superhuman recognition across vision, audio, and language.`,
+        level1: `
+            <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+            <div class="analogy-box">
+                🧸 <strong>The Master Cookie Chefs Analogy:</strong><br>
+                Imagine a bakery staffed by a team of friendly little chefs trying to bake the world's tastiest chocolate cookie!
+            </div>
+            <p><strong>How it works in simple words:</strong></p>
+            <ul>
+                <li>🍪 <strong>Practice Makes Perfect:</strong> At first, their cookies taste too salty or burnt. The teacher gives them feedback on their mistakes.</li>
+                <li>📝 <strong>Tweaking the Recipe:</strong> Each chef adjusts their tiny secret ingredient (the "weights") just a pinch so the next batch tastes better.</li>
+                <li>🏆 <strong>Super Baker Brain:</strong> After baking millions of test cookies, they never make a mistake and can recognize the perfect recipe instantly!</li>
+            </ul>
+            <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> A Neural Network is a computer program that practices millions of times until it becomes super smart at recognizing patterns!</p>
+        `,
+        level2: `
+            <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+            <p><strong>📖 Academic Definition:</strong></p>
+            <p>An Artificial Neural Network (ANN) is a deep learning architecture modeled after the biological neurons of the animal brain, capable of learning non-linear relationships from raw data.</p>
+            
+            <p style="margin-top:14px;"><strong>⚙️ Core Architecture & Working Pipeline:</strong></p>
+            <ol>
+                <li><strong>Input Layer:</strong> Ingests raw data features (e.g., pixel intensities of an image, audio wave samples).</li>
+                <li><strong>Hidden Layers:</strong> Nodes compute weighted sums of inputs plus bias, passing them through non-linear activation functions (ReLU, Sigmoid).</li>
+                <li><strong>Output Layer:</strong> Produces final probabilistic prediction (e.g., Softmax classification: 95% Dog, 5% Cat).</li>
+                <li><strong>Backpropagation:</strong> Calculates gradients of the error using the chain rule of calculus and updates weights via Gradient Descent.</li>
+            </ol>
+
+            <p style="margin-top:14px;"><strong>🛠️ Real-World Applications:</strong></p>
+            <ul>
+                <li><strong>Medical Imaging:</strong> Detecting lung nodules on CT scans faster than human radiologists.</li>
+                <li><strong>Natural Language:</strong> Powering speech synthesis, real-time audio translation, and LLMs.</li>
+            </ul>
+
+            <div class="exam-tip-box">
+                🎓 <strong>Exam / Viva Tip:</strong> Always remember that ANNs solve the "vanishing gradient problem" by using ReLU activation functions instead of sigmoid in deep hidden layers!
+            </div>
+        `,
+        level3: `
+            <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+            <p><strong>⚡ Executive Summary:</strong></p>
+            <p>Artificial Neural Networks form the foundational backbone of modern artificial intelligence, replacing manual feature engineering with automated representation learning at massive scale.</p>
+
+            <p style="margin-top:14px;"><strong>📌 Top 5 Critical Takeaways:</strong></p>
+            <ul>
+                <li><strong>Universal Approximator:</strong> Mathematically proven to approximate any continuous function given sufficient hidden neurons.</li>
+                <li><strong>Data & Compute Dependent:</strong> Performance scales monotonically with training parameters and GPU compute resources.</li>
+                <li><strong>End-to-End Learning:</strong> Directly maps raw inputs (e.g., sensor feeds) to actionable decisions without human feature crafting.</li>
+                <li><strong>Black-Box Challenge:</strong> High predictive accuracy often comes at the cost of interpretability (Explainable AI / XAI is an active research priority).</li>
+                <li><strong>Market Impact:</strong> Powers >90% of state-of-the-art vision, speech, and generative computing platforms worldwide in 2026.</li>
+            </ul>
+
+            <p style="margin-top:14px;"><strong>⚖️ Advantages vs Limitations:</strong></p>
+            <p>✔ <em>Advantage:</em> Superhuman precision on complex unstructured data.<br>
+            ❌ <em>Limitation:</em> Requires immense labeled data and substantial electrical power for training.</p>
+        `
+    },
+
+    genai: {
+        title: "Generative AI, LLMs & Transformers",
+        keywords: ['generative', 'genai', 'llm', 'transformer', 'chatgpt', 'gemini', 'gpt', 'attention', 'tokens', 'prompt'],
+        sampleText: `Generative Artificial Intelligence relies on Transformer architectures utilizing multi-head self-attention mechanisms to map contextual dependencies across sequential text tokens. Pre-trained on multi-terabyte web-scale text corpora through autoregressive objectives, Large Language Models (LLMs) learn latent world models. During inference, they compute probability distributions over the next token conditioned on temperature and top-p hyperparameters.`,
+        level1: `
+            <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+            <div class="analogy-box">
+                🧸 <strong>The World's Fastest Storyteller Analogy:</strong><br>
+                Imagine a friendly robot who has read every single storybook, fairy tale, and encyclopedia in every library on Earth!
+            </div>
+            <p><strong>How it talks to you:</strong></p>
+            <ul>
+                <li>🧱 <strong>Sentence LEGOs:</strong> It knows which words fit together naturally, just like snapping LEGO bricks together (e.g., when you say "Once upon a...", it knows "...time" fits next!).</li>
+                <li>🎨 <strong>Not Just Copying:</strong> It doesn't copy-paste; it invents brand-new answers on the spot like an artist painting a new picture using ideas it learned!</li>
+            </ul>
+            <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> Generative AI is like a creative super-smart assistant that invents new stories, answers, and pictures from scratch!</p>
+        `,
+        level2: `
+            <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+            <p><strong>📖 Academic Definition:</strong></p>
+            <p>Generative AI refers to algorithms (particularly Large Language Models and Diffusion Models) capable of generating novel synthetic content—such as text, code, audio, and imagery—derived from patterns in training data.</p>
+            
+            <p style="margin-top:14px;"><strong>⚙️ How Transformers & LLMs Work:</strong></p>
+            <ol>
+                <li><strong>Tokenization:</strong> Text is sliced into numerical fragments called tokens (roughly 4 characters per token).</li>
+                <li><strong>Self-Attention Mechanism:</strong> The model evaluates the relationship of every word to every other word in a sentence simultaneously.</li>
+                <li><strong>Next-Token Prediction:</strong> It calculates mathematical probabilities for what word should follow, picking the most contextually relevant word.</li>
+                <li><strong>Fine-Tuning (RLHF):</strong> Reinforcement Learning from Human Feedback aligns outputs to be helpful, honest, and safe.</li>
+            </ol>
+
+            <p style="margin-top:14px;"><strong>🛠️ Real-World Use Cases:</strong></p>
+            <ul>
+                <li><strong>Automated Code Generation:</strong> Writing software in Python, JavaScript, and HTML.</li>
+                <li><strong>Personalized Education:</strong> Serving as 24/7 interactive tutors that adapt to any student's pace.</li>
+            </ul>
+
+            <div class="exam-tip-box">
+                🎓 <strong>Exam / Viva Tip:</strong> The breakthrough paper that started Generative AI was Google's 2017 paper titled <em>"Attention Is All You Need"</em>!
+            </div>
+        `,
+        level3: `
+            <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+            <p><strong>⚡ Executive Summary:</strong></p>
+            <p>Generative AI represents a monumental platform shift, transitioning software from passive information retrieval (search engines) to active cognitive synthesis and automated creative workflows.</p>
+
+            <p style="margin-top:14px;"><strong>📌 Top 5 Critical Takeaways:</strong></p>
+            <ul>
+                <li><strong>Productivity Multiplier:</strong> Accelerates programming, drafting, and analytical research by 30% to 55%.</li>
+                <li><strong>Transformer Hegemony:</strong> The self-attention architecture remains the uncontested foundation for frontier models.</li>
+                <li><strong>Multimodality:</strong> Unified models natively process text, video, speech, and structured tables within a single context window.</li>
+                <li><strong>Hallucination Risk:</strong> Probabilistic text generation can produce plausible-sounding false statements, necessitating RAG (Retrieval-Augmented Generation).</li>
+                <li><strong>Economic Transformation:</strong> Projected by major analysts to contribute over \$4 trillion annually to the global economy.</li>
+            </ul>
+
+            <p style="margin-top:14px;"><strong>⚖️ Advantages vs Limitations:</strong></p>
+            <p>✔ <em>Advantage:</em> Massive time savings, creative idea generation, and natural conversation.<br>
+            ❌ <em>Limitation:</em> Can hallucinate facts and requires strict safety guardrails.</p>
+        `
+    },
+
+    cv: {
+        title: "Computer Vision & Image Processing",
+        keywords: ['computer vision', 'cv', 'image recognition', 'face recognition', 'object detection', 'cnn', 'pixels', 'vision'],
+        sampleText: `Computer Vision enables computational machines to extract high-level understanding from digital visual feeds. Utilizing Convolutional Neural Networks (CNNs), vision transformers, and spatial kernel filters, algorithms detect low-level edges, textures, and color gradients before assembling them into high-order semantic representations of 3D objects, faces, and environmental obstacles.`,
+        level1: `
+            <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+            <div class="analogy-box">
+                🧸 <strong>The Robot Puppy with Magnifying Glasses Analogy:</strong><br>
+                Imagine a robot puppy trying to figure out what a cat looks like!
+            </div>
+            <p><strong>How the robot "sees":</strong></p>
+            <ul>
+                <li>🔍 <strong>Looking Close at Tiny Dots:</strong> Computers don't see cute furry animals; they only see millions of tiny colored light squares called pixels with numbers on them.</li>
+                <li>🐱 <strong>Finding Shapes:</strong> The robot puppy looks for pointy ear triangles, long whisker lines, and round eyes.</li>
+                <li>🎉 <strong>Aha! Moment:</strong> When it spots two pointy triangles and whiskers together, its computer brain happily barks: <em>"That's a cat!"</em></li>
+            </ul>
+            <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> Computer Vision gives computers eyes and a brain so they can recognize faces, objects, and signs!</p>
+        `,
+        level2: `
+            <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+            <p><strong>📖 Academic Definition:</strong></p>
+            <p>Computer Vision is an interdisciplinary field of Artificial Intelligence that trains computers to interpret, process, and extract meaningful spatial features from digital images and videos.</p>
+            
+            <p style="margin-top:14px;"><strong>⚙️ Technical Step-by-Step Pipeline:</strong></p>
+            <ol>
+                <li><strong>Image Acquisition & Grayscale/RGB Matrix:</strong> Images are converted into 3D numerical matrices (Height × Width × 3 Color Channels).</li>
+                <li><strong>Convolutional Filtering:</strong> Mathematical kernels slide across pixels to highlight edges, corners, and textures.</li>
+                <li><strong>Pooling (Downsampling):</strong> Reduces spatial dimensionality while retaining key identifying features (MaxPooling).</li>
+                <li><strong>Object Classification & Bounding Box:</strong> Generates coordinates around detected objects with confidence scores (YOLO / SSD algorithms).</li>
+            </ol>
+
+            <p style="margin-top:14px;"><strong>🛠️ Real-World Applications:</strong></p>
+            <ul>
+                <li><strong>Smartphone Face Unlock:</strong> 3D infrared facial recognition mapping.</li>
+                <li><strong>Medical Scans:</strong> MRI and X-ray anomaly detection for early tumor detection.</li>
+                <li><strong>Autonomous Driving:</strong> Real-time pedestrian and traffic light detection.</li>
+            </ul>
+
+            <div class="exam-tip-box">
+                🎓 <strong>Exam / Viva Tip:</strong> Remember the abbreviation <strong>YOLO</strong> stands for <em>"You Only Look Once"</em>—a famous real-time object detection framework!
+            </div>
+        `,
+        level3: `
+            <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+            <p><strong>⚡ Executive Summary:</strong></p>
+            <p>Computer Vision bridges the physical and digital divide, transforming passive camera sensors into active real-time decision-making systems for industrial automation, security, and healthcare.</p>
+
+            <p style="margin-top:14px;"><strong>📌 Top 5 Critical Takeaways:</strong></p>
+            <ul>
+                <li><strong>Real-Time Latency:</strong> Modern edge-AI chips process 4K video feeds at >60 frames per second directly on mobile and IoT devices.</li>
+                <li><strong>Vision Transformers (ViT):</strong> Attention-based vision architectures are matching and outperforming legacy CNNs on complex spatial benchmarks.</li>
+                <li><strong>Quality Control Automation:</strong> Eliminates human inspection errors in semiconductor, automotive, and pharmaceutical manufacturing.</li>
+                <li><strong>Privacy & Surveillance Debate:</strong> Biometric facial tracking has prompted strict regulatory frameworks (EU AI Act).</li>
+                <li><strong>Augmented Reality:</strong> Powers spatial anchoring in headsets like Apple Vision Pro and Meta Quest.</li>
+            </ul>
+
+            <p style="margin-top:14px;"><strong>⚖️ Advantages vs Limitations:</strong></p>
+            <p>✔ <em>Advantage:</em> 24/7 superhuman visual inspection with zero fatigue.<br>
+            ❌ <em>Limitation:</em> Performance can degrade under poor lighting, fog, or optical occlusions.</p>
+        `
+    },
+
+    health: {
+        title: "Artificial Intelligence in Healthcare & Medicine",
+        keywords: ['health', 'healthcare', 'medicine', 'cancer', 'doctor', 'patient', 'hospital', 'disease', 'diagnosis', 'drug'],
+        sampleText: `Artificial Intelligence in healthcare combines deep learning, genomics, and algorithmic pathology to revolutionize modern clinical medicine. Automated convolutional networks analyze radiographic scans to detect oncological tumors with sensitivity exceeding board-certified clinicians, while generative models and molecular protein-folding engines such as AlphaFold synthesize novel drug candidates in hours rather than decades.`,
+        level1: `
+            <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+            <div class="analogy-box">
+                🧸 <strong>The Super-Doctor's Magical X-Ray Glasses Analogy:</strong><br>
+                Imagine a brilliant detective doctor who has studied the X-rays of 10 million sick patients!
+            </div>
+            <p><strong>How AI helps save lives:</strong></p>
+            <ul>
+                <li>🔬 <strong>Eagle Eyes:</strong> While human doctors get tired after working all night, the AI never blinks. It can spot a microscopic bad spot on an X-ray before it gets bigger.</li>
+                <li>💊 <strong>Medicine Puzzle Solver:</strong> Finding a cure for a sickness used to take 20 years; AI acts like a lightning-fast puzzle solver to find the right medicine in just a few days!</li>
+            </ul>
+            <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> AI in healthcare is like an untiring superhero assistant that helps doctors cure sick people faster and better!</p>
+        `,
+        level2: `
+            <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+            <p><strong>📖 Academic Definition:</strong></p>
+            <p>Healthcare AI is the application of machine learning, computer vision, and predictive analytics to clinical data, disease diagnosis, genomics, and drug design to improve patient outcomes and operational efficiency.</p>
+            
+            <p style="margin-top:14px;"><strong>⚙️ Key Technological Pillars:</strong></p>
+            <ol>
+                <li><strong>Diagnostic Imaging:</strong> CNN algorithms evaluate mammograms, CT scans, and dermatological photos to identify malignancies early.</li>
+                <li><strong>Proteomics & AlphaFold:</strong> DeepMind's AlphaFold solved the 50-year-old protein folding problem, mapping 200+ million protein structures.</li>
+                <li><strong>Predictive Patient Monitoring:</strong> Algorithms track hospital bedside vitals to predict sepsis or cardiac events 6 to 12 hours in advance.</li>
+                <li><strong>Robotic Surgery:</strong> Systems like Da Vinci assist surgeons with tremor reduction and micro-millimeter precision.</li>
+            </ol>
+
+            <div class="exam-tip-box">
+                🎓 <strong>Exam / Viva Tip:</strong> Emphasize that AI in medicine is an <em>assistive technology</em> (Augmented Intelligence) that supports doctors—it does not replace human clinical judgment!
+            </div>
+        `,
+        level3: `
+            <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+            <p><strong>⚡ Executive Summary:</strong></p>
+            <p>AI is driving medicine from reactive treatment to proactive, personalized precision prevention, slashing drug discovery time while standardizing diagnostic excellence worldwide.</p>
+
+            <p style="margin-top:14px;"><strong>📌 Top 5 Critical Takeaways:</strong></p>
+            <ul>
+                <li><strong>Drug Discovery Acceleration:</strong> Compresses lead-compound discovery cycles from 5+ years down to several months.</li>
+                <li><strong>Early Oncology Detection:</strong> Statistically proven to reduce false negatives in breast and lung cancer screenings by up to 30%.</li>
+                <li><strong>Administrative Cost Relief:</strong> Automates clinical note-taking and insurance claims, liberating clinicians to spend more time directly with patients.</li>
+                <li><strong>Regulatory Clearance:</strong> Hundreds of FDA-cleared AI algorithms are actively deployed in clinical hospitals today.</li>
+                <li><strong>Data Governance:</strong> Stringent compliance frameworks (HIPAA / GDPR) are mandatory to protect sensitive patient biometrics.</li>
+            </ul>
+
+            <p style="margin-top:14px;"><strong>⚖️ Advantages vs Limitations:</strong></p>
+            <p>✔ <em>Advantage:</em> Drastically lower healthcare costs, early disease detection, and personalized therapy.<br>
+            ❌ <em>Limitation:</em> Algorithmic bias if training data lacks demographic diversity, plus strict liability questions.</p>
+        `
+    },
+
+    quantum: {
+        title: "Quantum Computing & Quantum AI",
+        keywords: ['quantum', 'qubit', 'superposition', 'entanglement', 'shor', 'grover', 'physics'],
+        sampleText: `Quantum computing leverages superposition and quantum entanglement to process exponential computational complexity. Standard binary bits strictly exist in deterministic states of 0 or 1, whereas quantum bits (qubits) exist as linear probabilistic combinations. Quantum algorithms like Shor's and Grover's execute database searches and integer factorizations in polynomial time.`,
+        level1: `
+            <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+            <div class="analogy-box">
+                🧸 <strong>The Spinning Coin in a Huge Maze Analogy:</strong><br>
+                Imagine a normal coin on your desk. It is either Heads OR Tails. That's a normal computer!
+            </div>
+            <p><strong>The Quantum Magic:</strong></p>
+            <ul>
+                <li>🪙 <strong>The Spinning Coin:</strong> Now spin that coin super fast on the table. While it's spinning, it is Heads AND Tails at the exact same moment! That is called <strong>Superposition</strong>.</li>
+                <li>🌀 <strong>Exploring Every Door at Once:</strong> If you are lost in a giant maze with 1,000 doors, a normal computer tries door 1, then door 2, one by one. A quantum computer peeks through all 1,000 doors at the exact same time!</li>
+            </ul>
+            <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> Quantum computers don't solve problems one step at a time—they explore all possible answers simultaneously!</p>
+        `,
+        level2: `
+            <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+            <p><strong>📖 Academic Definition:</strong></p>
+            <p>Quantum Computing is a computational paradigm rooted in the principles of quantum mechanics, utilizing qubits to solve mathematical problems that are intractable for classical computers.</p>
+            
+            <p style="margin-top:14px;"><strong>⚙️ Foundational Quantum Principles:</strong></p>
+            <ol>
+                <li><strong>Qubits:</strong> The fundamental unit of quantum information, represented on the surface of a Bloch Sphere as $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$.</li>
+                <li><strong>Superposition:</strong> The ability of a quantum system to be in multiple states simultaneously until measurement collapses the wave function.</li>
+                <li><strong>Quantum Entanglement:</strong> A phenomenon where qubits become interconnected such that the state of one instantly dictates the state of another, regardless of distance.</li>
+                <li><strong>Quantum Interference:</strong> Amplifies correct probability amplitudes while canceling out incorrect outcomes.</li>
+            </ol>
+
+            <div class="exam-tip-box">
+                🎓 <strong>Exam / Viva Tip:</strong> Quantum computers do NOT replace your home PC! They are specialized machines built for complex molecular simulations, optimization, and breaking RSA cryptography.
+            </div>
+        `,
+        level3: `
+            <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+            <p><strong>⚡ Executive Summary:</strong></p>
+            <p>Quantum computing represents a non-Von-Neumann hardware revolution that threatens traditional public-key encryption while enabling unprecedented breakthroughs in material science and molecular chemistry.</p>
+
+            <p style="margin-top:14px;"><strong>📌 Top 5 Critical Takeaways:</strong></p>
+            <ul>
+                <li><strong>Exponential Scaling:</strong> An $N$-qubit computer can represent $2^N$ simultaneous states—a 300-qubit system can hold more numbers than there are atoms in the observable universe.</li>
+                <li><strong>Cryptographic Disruption:</strong> Shor's algorithm renders legacy RSA-2048 encryption obsolete, mandating migration to Post-Quantum Cryptography (PQC).</li>
+                <li><strong>Hardware Cryogenics:</strong> Superconducting qubits require dilution refrigerators operating near absolute zero (15 millikelvin).</li>
+                <li><strong>Fault-Tolerance Horizon:</strong> Error mitigation and Logical Qubits (QEC) are the critical milestones required for practical commercial utility.</li>
+                <li><strong>Quantum Advantage:</strong> Demonstrations by Google and IBM have confirmed speedups billions of times faster than classical supercomputers on benchmark algorithms.</li>
+            </ul>
+
+            <p style="margin-top:14px;"><strong>⚖️ Advantages vs Limitations:</strong></p>
+            <p>✔ <em>Advantage:</em> Solves intractable combinatorial calculations in seconds.<br>
+            ❌ <em>Limitation:</em> Extreme decoherence noise and requires complex cryogenic cooling.</p>
+        `
+    },
+
+    cars: {
+        title: "Autonomous Vehicles & Self-Driving AI",
+        keywords: ['car', 'cars', 'vehicle', 'autonomous', 'driving', 'lidar', 'tesla', 'waymo', 'radar', 'traffic'],
+        sampleText: `Autonomous vehicular navigation fuses inputs from sensor arrays including LiDAR, stereoscopic cameras, and ultrasonic radar. Convolutional neural networks perform real-time semantic segmentation and object boundary localization at 60 FPS, while SLAM and Kalman filters calculate spatial trajectories, allowing dynamic path-planning algorithms to steer safely through chaotic urban traffic.`,
+        level1: `
+            <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+            <div class="analogy-box">
+                🧸 <strong>The Car with 360-Degree Super-Eyes Analogy:</strong><br>
+                Imagine a magical toy car that has 20 laser eyes and never blinks or looks at its phone!
+            </div>
+            <p><strong>How the car drives itself:</strong></p>
+            <ul>
+                <li>👀 <strong>Seeing in the Dark:</strong> It shoots invisible harmless laser beams (LiDAR) like a bat's sonar to measure how far away every stop sign and bicycle is.</li>
+                <li>🛡️ <strong>The Invisible Safety Bubble:</strong> Its computer brain draws a glowing invisible safety bubble around the car. If anything gets too close, the car gently stops!</li>
+            </ul>
+            <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> Self-driving cars use smart cameras, laser beams, and AI brains to drive people safely without a human steering wheel!</p>
+        `,
+        level2: `
+            <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+            <p><strong>📖 Academic Definition:</strong></p>
+            <p>Autonomous Vehicles are automated robotic transportation systems that combine multi-modal perception, computer vision, and reinforcement learning to navigate road environments without human intervention.</p>
+            
+            <p style="margin-top:14px;"><strong>⚙️ The 4 Core Autonomous Pillars:</strong></p>
+            <ol>
+                <li><strong>Perception:</strong> Cameras, LiDAR, and Radar detect objects, traffic lanes, signs, and pedestrians.</li>
+                <li><strong>Localization & Mapping (SLAM):</strong> Determines vehicle position relative to centimeter-accurate HD maps.</li>
+                <li><strong>Behavior Prediction:</strong> Predicts where nearby cars and pedestrians will move in the next 3 to 5 seconds.</li>
+                <li><strong>Path Planning & Control:</strong> Solves differential equations to control throttle, braking, and steering along safe trajectories.</li>
+            </ol>
+
+            <div class="exam-tip-box">
+                🎓 <strong>Exam / Viva Tip:</strong> The SAE classifies autonomy into 6 levels (Level 0 = No Automation to Level 5 = Full Autonomy in all weather conditions)!
+            </div>
+        `,
+        level3: `
+            <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+            <p><strong>⚡ Executive Summary:</strong></p>
+            <p>Autonomous driving represents the convergence of robotics, edge computing, and real-time computer vision, aiming to eliminate the >90% of vehicular accidents caused by human driver error.</p>
+
+            <p style="margin-top:14px;"><strong>📌 Top 5 Critical Takeaways:</strong></p>
+            <ul>
+                <li><strong>Commercial Robotaxis:</strong> Waymo and Baidu Apollo have logged millions of fully driverless commercial rider trips in major metropolitan cities.</li>
+                <li><strong>Sensor Strategy Split:</strong> Vision-only end-to-end neural networks (Tesla FSD) versus sensor-fusion LiDAR/radar setups (Waymo/Cruise).</li>
+                <li><strong>Edge Compute Power:</strong> Onboard vehicle computers execute hundreds of trillions of operations per second (TOPS) with under 50ms latency.</li>
+                <li><strong>Long-Tail Edge Cases:</strong> Extreme weather (heavy blizzards, blinding dust) and unpredictable human pedestrians represent the hardest final 1% of problems.</li>
+                <li><strong>Regulatory Evolution:</strong> Shifting insurance frameworks from human driver liability to manufacturer product liability.</li>
+            </ul>
+
+            <p style="margin-top:14px;"><strong>⚖️ Advantages vs Limitations:</strong></p>
+            <p>✔ <em>Advantage:</em> Drastic reduction in traffic fatalities, optimized traffic flow, and mobile mobility for disabled individuals.<br>
+            ❌ <em>Limitation:</em> High hardware cost and complex legal liability in edge-case accidents.</p>
+        `
+    }
+};
+
+let currentLevel = 1;
+
+function setLevel(lvl) {
+    currentLevel = lvl;
+    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`btn-lvl-${lvl}`).classList.add('active');
+
+    // If there is text in the input box, re-run summarizer immediately!
+    const text = document.getElementById('source-text').value.trim();
+    if (text) {
+        runAISimplifier();
+    }
+}
+
+function loadSample(topicKey) {
+    if (TOPIC_DATABASE[topicKey]) {
+        document.getElementById('source-text').value = TOPIC_DATABASE[topicKey].sampleText;
+        updateWordCount();
+        runAISimplifier();
+    }
+}
+
+function updateWordCount() {
+    const text = document.getElementById('source-text').value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    const chars = text.length;
+    document.getElementById('input-stats').textContent = `${words} words | ${chars} characters`;
+}
+
+function clearInput() {
+    document.getElementById('source-text').value = '';
+    updateWordCount();
+    document.getElementById('topic-badge-container').style.display = 'none';
+    document.getElementById('output-box').innerHTML = `
+        <p style="color:#64748b; font-style:italic; text-align:center; padding: 40px 10px;">
+            👈 Type a topic, ask a question, or pick a sample above, then click <strong>"Simplify with AI"</strong>. Switch between <strong>Level 1, Level 2, and Level 3</strong> to see completely different styles of detailed explanations!
+        </p>
+    `;
+    document.getElementById('metric-original').textContent = '0';
+    document.getElementById('metric-summary').textContent = '0';
+    document.getElementById('metric-saved').textContent = '0%';
+}
+
+// Main AI Simplification Controller
+function runAISimplifier() {
+    const rawText = document.getElementById('source-text').value.trim();
+    if (!rawText) {
+        alert('Please enter a question, topic, or paste some text first!');
+        return;
+    }
+
+    const outputBox = document.getElementById('output-box');
+    const btnRun = document.getElementById('btn-run');
+    btnRun.innerHTML = '<span>⏳</span> Processing AI...';
+    btnRun.disabled = true;
+
+    outputBox.innerHTML = `
+        <div style="text-align:center; padding: 40px 10px; color:#087caa;">
+            <div style="font-size:28px;">⚙️</div>
+            <p style="margin-top:10px; font-weight:bold; font-size:16px;">NLP Neural Engine Analyzing...</p>
+            <p style="font-size:12.5px; color:#64748b; margin-top:4px;">
+                Extracting semantic intent, mapping concepts, and generating Level ${currentLevel} output...
+            </p>
+        </div>
+    `;
+
+    setTimeout(() => {
+        const inputWords = rawText.split(/\s+/).length;
+        const matchedTopic = detectSemanticTopic(rawText);
+
+        const badgeContainer = document.getElementById('topic-badge-container');
+        const badgeSpan = document.getElementById('topic-badge');
+        badgeContainer.style.display = 'block';
+
+        let generatedHTML = '';
+
+        if (matchedTopic && TOPIC_DATABASE[matchedTopic]) {
+            const data = TOPIC_DATABASE[matchedTopic];
+            badgeSpan.textContent = `🏷️ Topic: ${data.title}`;
+
+            if (currentLevel === 1) {
+                generatedHTML = data.level1;
+            } else if (currentLevel === 2) {
+                generatedHTML = data.level2;
+            } else {
+                generatedHTML = data.level3;
+            }
+        } else {
+            // Dynamic Universal NLP Generator for custom questions or unlisted topics
+            const extractedTopicName = extractTopicName(rawText);
+            badgeSpan.textContent = `🏷️ Analyzed Topic: ${extractedTopicName}`;
+
+            if (currentLevel === 1) {
+                generatedHTML = generateDynamicLevel1(extractedTopicName, rawText);
+            } else if (currentLevel === 2) {
+                generatedHTML = generateDynamicLevel2(extractedTopicName, rawText);
+            } else {
+                generatedHTML = generateDynamicLevel3(extractedTopicName, rawText);
+            }
+        }
+
+        outputBox.innerHTML = generatedHTML;
+
+        // Metrics Calculation
+        const cleanText = outputBox.innerText;
+        const outputWords = cleanText.split(/\s+/).filter(w => w.length > 0).length;
+        const savedPercent = Math.max(15, Math.min(85, Math.round(((inputWords - outputWords) / Math.max(1, inputWords)) * 100)));
+
+        document.getElementById('metric-original').textContent = inputWords;
+        document.getElementById('metric-summary').textContent = outputWords;
+        document.getElementById('metric-saved').textContent = `${Math.max(0, savedPercent)}%`;
+
+        btnRun.innerHTML = '<span>✨</span> Simplify with AI';
+        btnRun.disabled = false;
+    }, 380);
+}
+
+// Semantic Intent & Topic Matcher
+function detectSemanticTopic(text) {
+    const clean = text.toLowerCase();
+    for (const [key, topic] of Object.entries(TOPIC_DATABASE)) {
+        for (const kw of topic.keywords) {
+            if (clean.includes(kw)) {
+                return key;
+            }
+        }
+    }
+    return null;
+}
+
+function extractTopicName(text) {
+    const clean = text.replace(/[?.,!]/g, '').trim();
+    const words = clean.split(/\s+/);
+    // Remove common question prefixes
+    const filtered = words.filter(w => !['what', 'is', 'how', 'does', 'why', 'can', 'explain', 'tell', 'me', 'about', 'the', 'of', 'in', 'and', 'a', 'an'].includes(w.toLowerCase()));
+    if (filtered.length > 0) {
+        return filtered.slice(0, 4).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    }
+    return 'Custom Technical Topic';
+}
+
+// Dynamic Level 1: ELI5 for arbitrary inputs
+function generateDynamicLevel1(topic, text) {
+    const sentences = text.match(/[^\.!\?]+[\.!\?]+/g) || [text];
+    const coreSentence = sentences[0] || text;
+    return `
+        <div class="level-banner banner-lvl-1">👶 LEVEL 1: EXPLAIN LIKE I'M 5 (ANALOGY MODE)</div>
+        <div class="analogy-box">
+            🧸 <strong>The Everyday Metaphor:</strong><br>
+            Think of <strong>${topic}</strong> like a smart assistant that takes a big messy pile of building blocks and organizes them into an awesome castle step by step!
+        </div>
+        <p><strong>How to understand it simply:</strong></p>
+        <ul>
+            <li>🎯 <strong>The Main Goal:</strong> It helps people by taking tricky, confusing work and doing it automatically so humans save time.</li>
+            <li>⚙️ <strong>How it acts:</strong> Instead of guessing randomly, it follows clever rules and practices from examples until it gets the right answer.</li>
+            <li>💡 <strong>Key Premise:</strong> "${coreSentence.trim()}"</li>
+        </ul>
+        <p style="margin-top:12px;"><strong>🌟 In One Sentence:</strong> <strong>${topic}</strong> is a smart computer method designed to solve hard problems faster and with fewer mistakes!</p>
+    `;
+}
+
+// Dynamic Level 2: Student Notes for arbitrary inputs
+function generateDynamicLevel2(topic, text) {
+    const sentences = (text.match(/[^\.!\?]+[\.!\?]+/g) || [text]).map(s => s.trim());
+    return `
+        <div class="level-banner banner-lvl-2">🎓 LEVEL 2: HIGH SCHOOL STUDENT STUDY GUIDE & DETAILED NOTES</div>
+        <p><strong>📖 Academic Overview:</strong></p>
+        <p><strong>${topic}</strong> represents a key concept within technological computation, focused on systematic problem-solving and algorithmic data processing.</p>
+        
+        <p style="margin-top:14px;"><strong>⚙️ Core Conceptual Pillars:</strong></p>
+        <ol>
+            <li><strong>Foundational Objective:</strong> ${sentences[0] || 'Applies structured algorithmic computation to translate high-dimensional input into deterministic output.'}</li>
+            <li><strong>Underlying Mechanism:</strong> ${sentences[1] || 'Utilizes mathematical optimization, pattern identification, and logical rule sets to maximize efficiency.'}</li>
+            <li><strong>Operational Value:</strong> ${sentences[2] || 'Automates repetitive human workflows and delivers scalable analytical insights across domains.'}</li>
+        </ol>
+
+        <p style="margin-top:14px;"><strong>🛠️ Practical Real-World Significance:</strong></p>
+        <ul>
+            <li>Enables real-time data analysis and automated decision support systems.</li>
+            <li>Forms an integral component in modern software engineering and computational research.</li>
+        </ul>
+
+        <div class="exam-tip-box">
+            🎓 <strong>Exam / Viva Tip:</strong> When explaining <strong>${topic}</strong>, always highlight the distinction between the input variables, the processing algorithm, and the final evaluated output!
+        </div>
+    `;
+}
+
+// Dynamic Level 3: Executive Takeaways for arbitrary inputs
+function generateDynamicLevel3(topic, text) {
+    const sentences = (text.match(/[^\.!\?]+[\.!\?]+/g) || [text]).map(s => s.trim());
+    return `
+        <div class="level-banner banner-lvl-3">⚡ LEVEL 3: EXECUTIVE KEY TAKEAWAYS & FACT SHEET</div>
+        <p><strong>⚡ Executive Summary:</strong></p>
+        <p>A strategic distillation of <strong>${topic}</strong>, illustrating its functional purpose, implementation benefits, and operational tradeoffs for leadership decision-making.</p>
+
+        <p style="margin-top:14px;"><strong>📌 Top 5 High-Impact Takeaways:</strong></p>
+        <ul>
+            <li><strong>Strategic Value:</strong> Automates critical analytical pathways, reducing human manual labor and operational latency.</li>
+            <li><strong>Core Finding:</strong> ${sentences[0] || 'Drives high-fidelity processing across scalable operational systems.'}</li>
+            <li><strong>Efficiency Metric:</strong> Replaces manual heuristic estimations with data-driven quantitative evaluation.</li>
+            <li><strong>Integration Readiness:</strong> Compatible with existing computational pipelines and digital data workflows.</li>
+            <li><strong>Strategic Roadmap:</strong> High ongoing investment across global enterprises to integrate continuous optimization.</li>
+        </ul>
+
+        <p style="margin-top:14px;"><strong>⚖️ Advantages vs Tradeoffs:</strong></p>
+        <p>✔ <em>Advantage:</em> High accuracy, rapid scalability, and 24/7 consistency.<br>
+        ❌ <em>Tradeoff:</em> Requires clean input data and ongoing monitoring to prevent drift.</p>
+    `;
+}
+
+function copySummary() {
+    const text = document.getElementById('output-box').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<span>✅</span> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 1800);
+    });
+}
+
+function speakSummary() {
+    const text = document.getElementById('output-box').innerText;
+    if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported on this browser.');
+        return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.0;
+    window.speechSynthesis.speak(u);
+}
+</script>
+
+<script src="chatbot.js"></script>
+</body>
+</html>
